@@ -1,0 +1,20 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    restart: unless-stopped
+
+    volumes:
+      - config:/config
+      - cache:/cache
+      - media:/media
+
+    environment:
+      TZ: America/Sao_Paulo
+
+    expose:
+      - "8096"
+
+volumes:
+  config:
+  cache:
+  media:
